@@ -1,9 +1,9 @@
 # Progress (update after every session; tick only what you verified)
-Last updated: 25 Nov 2026 by human
+Last updated: 25 Nov 2026 by Antigravity
 
 ## Unlocked phases: 1–7   |   Locked: 8–10
 
-- [ ] 1 Setup and deploy
+- [ ] 1 Setup and deploy (local skeleton, `npm run lint`, and `npm run build` verified; Vercel deploy & phone check pending)
 - [ ] 2 Database, RLS, seed
 - [ ] 3 Admin auth
 - [ ] 4 Resident form
@@ -15,10 +15,11 @@ Last updated: 25 Nov 2026 by human
 - [ ] 10 Validation + docs (Final Day)
 
 ## Decisions
-- <date>: <decision, who decided>
+- 25 Nov 2026: Set `build` script in `package.json` to `next build --webpack` because Next.js 16.4.6 Turbopack panicked on Windows PostCSS child process (`globals.css`).
+- 25 Nov 2026: Used system font stack in `app/layout.tsx` instead of `next/font/google` so builds succeed offline.
 
 ## Known issues / not done
-- <item>
+- Phase 1: Vercel deployment and opening the deployed URL on a phone are not yet done.
 
 ## Measured data (only real measurements)
 - <metric>: <value>, <how measured>, <date>
