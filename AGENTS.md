@@ -42,24 +42,24 @@ Do these in order and report the result in 5 lines or fewer before changing any 
 ## 2. Project context (facts, do not embellish)
 
 **Competition:** STACK 2026 by GDGoC ITB. Team name: **Chuaakzz** (Universitas Negeri Surabaya). Case 2: *Stronger Communities and Everyday Services*.
-Semifinal deadline: 30 Nov 2026, 23:59 WIB. Final Day: 16 Dec 2026 (Top 10 only). All written submissions are in English.
+Semifinal deadline: 30 Nov 2026, 23:59 WIB. Final Day: 19 Dec 2026 (Top 10 only). All written submissions are in English.
 
-**Product:** LingkunganLog is a small, mobile-friendly web app for one *kepala lingkungan* ("kepling", neighborhood head) in Simalungun, North Sumatra: Lingkungan 3, Perumnas Kerasaan, Kerasaan 1 Sub-district, Pematang Bandar.
+**Product:** LingkunganLog is a small, mobile-friendly web app for one *kepala lingkungan* ("kepling", neighborhood head) in Simalungun, North Sumatra: Lingkungan 3, Perumnas Kerasaan, Kerasaan 1 Sub-district, Pematang Bandar (~280 households / KK, confirmed via kepling interview on 24 Nov 2026).
 
-**Problem (verified):** The kepling's work is written up once a month from memory in a logbook for the sub-district office ("Laporan Kinerja Perangkat Kelurahan"). Resident requests arrive through WhatsApp or home visits and have no recorded status.
+**Problem (verified):** The kepling's work is compiled once a month into a performance report submitted through the *kantor camat* (district office) and forwarded to the *inspektorat* (inspectorate). Resident requests primarily arrive via WhatsApp calls (*telepon WA*) or home visits and have no recorded status.
 
-**Evidence available:** one real monthly logbook (October 2026): 22 dated entries with time, activity, photo, and supervisor initial. Majority are recurring nutritious-meal distribution (MBG) to toddlers and pregnant/nursing mothers; the rest are tax (PBB) receipts, welfare surveys, home-renovation assistance, meetings/morning briefing, community work, assisting health cadres.
+**Evidence available:**
+- One real monthly logbook (October 2026): 22 dated entries with time, activity, photo, and supervisor initial. Majority are recurring nutritious-meal distribution (MBG) to toddlers and pregnant/nursing mothers; the rest are tax (PBB) receipts, welfare surveys, home-renovation assistance, meetings/morning briefing, community work, assisting health cadres.
+- Kepling interview (24 Nov 2026, anonymized consent granted): 280 KK; residents mainly contact via WhatsApp calls; top requests are *surat izin usaha*, *surat & pengukuran tanah* (most labor-intensive), and *pengurusan KTP & KK* (referral letter from kelurahan to kecamatan); primary expected benefit is easier monthly performance reporting.
 
 **Users:**
 - **Admin = the kepling** (one account). Logs activities, manages tickets, exports the monthly report.
 - **Residents = anonymous visitors.** No account, ever. They submit a request and later check status with a ticket code.
-- Secondary (read-only, not built in v1): the sub-district head who approves the report.
+- Secondary (read-only, not built in v1): *kantor camat* and *inspektorat* receiving the monthly performance report.
 
 **Known UNKNOWNS. Never invent these:**
-- Exact number of households (KK), roughly "30–100".
-- How residents currently reach the kepling beyond WhatsApp/visits; whether a WhatsApp group exists.
-- The real mix of resident requests. **Ticket categories are provisional** until the kepling is interviewed.
-- Time the kepling spends on the monthly report (to be measured, not assumed).
+- Whether a neighborhood WhatsApp group exists.
+- Exact time the kepling spends compiling the monthly report (to be measured, not assumed).
 
 If any text, UI copy, README, or seed data would state one of these as fact, **do not write it**.
 
@@ -210,7 +210,7 @@ create table app_settings (          -- used for report header in phase 8
 
 ### Categories (provisional, editable via DB without code changes)
 - **activity** (from the real October logbook): *Pembagian makanan bergizi (MBG)*, *PBB / pajak*, *Pendataan & survei*, *Pendampingan petugas*, *Rapat & apel*, *Gotong royong*, *Posyandu / kader*, *Bantuan & bedah rumah*, *Lainnya*.
-- **ticket** (**provisional**, to be confirmed by interviewing the kepling): *Administrasi & surat*, *Bantuan & pendataan*, *Fasilitas lingkungan*, *Lainnya*.
+- **ticket** (confirmed via kepling interview, 24 Nov 2026): *Surat izin usaha*, *Surat & pengukuran tanah*, *Pengurusan KTP & KK*, *Lainnya*.
 
 Do not hard-code category names in components. Always read them from the `categories` table.
 
