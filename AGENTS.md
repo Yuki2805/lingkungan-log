@@ -423,8 +423,8 @@ Last updated: <date> by <human/AI tool>
 
 ## Unlocked phases: 1–7   |   Locked: 8–10
 
-- [ ] 1 Setup and deploy
-- [ ] 2 Database, RLS, seed
+- [x] 1 Setup and deploy
+- [x] 2 Database, RLS, seed
 - [ ] 3 Admin auth
 - [ ] 4 Resident form
 - [ ] 5 Public status page
