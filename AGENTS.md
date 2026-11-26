@@ -426,7 +426,7 @@ Last updated: <date> by <human/AI tool>
 - [x] 1 Setup and deploy
 - [x] 2 Database, RLS, seed
 - [x] 3 Admin auth
-- [ ] 4 Resident form
+- [x] 4 Resident form
 - [ ] 5 Public status page
 - [ ] 6 Admin ticket dashboard
 - [ ] 7 Activity log + semifinal readiness
