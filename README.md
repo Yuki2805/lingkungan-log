@@ -6,10 +6,12 @@ Built by team **Chuaakzz** (Universitas Negeri Surabaya) for **STACK 2026 by GDG
 
 ## Status
 
-- **Implemented (Phase 1):** Next.js (App Router) + TypeScript + Tailwind CSS project skeleton, Supabase client helpers (`client.ts`, `server.ts`, `admin.ts`), `.env.example`, and `/` placeholder page.
+- **Implemented & Verified (Phase 1):** Next.js (App Router) + TypeScript + Tailwind CSS project skeleton, Supabase client helpers (`client.ts`, `server.ts`, `admin.ts`), `.env.example`, `/` placeholder page, and Vercel deployment.
 - **Implemented & Verified (Phase 2):** Supabase Postgres schema, strict RLS policies, public RPCs (`list_ticket_categories`, `create_ticket`, `get_ticket_public`), private storage buckets, and synthetic demo seed (`is_demo = true`).
-- **Implemented (Phase 3, awaiting manual verification):** Admin login (`/admin/login`), `@supabase/ssr` session handling (`proxy.ts`), server-side route protection for `/admin/**`, and logout.
-- **Planned (Phases 4–7, Semifinal scope):** Resident report form (`/lapor`), public status lookup (`/status`, `/status/[code]`), admin ticket dashboard, and activity logbook.
+- **Implemented & Verified (Phase 3):** Admin login (`/admin/login`), `@supabase/ssr` session handling (`proxy.ts`), server-side route protection for `/admin/**`, and logout.
+- **Implemented & Verified (Phase 4):** Resident report form (`/lapor`) with `list_ticket_categories` RPC, client-side photo compression, server-side Zod + magic-byte validation, private `ticket-photos` upload, and `create_ticket` RPC.
+- **Implemented (Phase 5, awaiting manual verification):** Public status lookup (`/status`, `/status/[code]`) powered exclusively by `get_ticket_public`, Indonesian status badges (`Diterima`, `Diproses`, `Selesai`), `Asia/Jakarta` timestamps, status timeline, and new-ticket confirmation banner on `/status/[code]?baru=1`.
+- **Planned (Phases 6–7, Semifinal scope):** Admin ticket dashboard and monthly activity logbook.
 - **Planned (Phases 8–10, Final Day scope):** Monthly PDF report export, anti-spam & usability polish, and field validation.
 
 ## Tech Stack

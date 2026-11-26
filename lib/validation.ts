@@ -9,6 +9,16 @@ export type TicketCategory = {
 export const MAX_PHOTO_BYTES = 4 * 1024 * 1024; // 4 MB (matches ticket-photos bucket limit)
 export const TARGET_COMPRESSED_PHOTO_MB = 1;
 
+export const TICKET_CODE_REGEX = /^LK-[23456789ABCDEFGHJKMNPQRSTVWXYZ]{6}$/;
+
+export function normalizeTicketCode(input: string): string {
+  return input.trim().toUpperCase();
+}
+
+export function isValidTicketCode(code: string): boolean {
+  return TICKET_CODE_REGEX.test(normalizeTicketCode(code));
+}
+
 export const ALLOWED_PHOTO_MIME_TYPES = [
   'image/jpeg',
   'image/png',

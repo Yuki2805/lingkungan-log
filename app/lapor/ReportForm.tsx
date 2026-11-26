@@ -1,7 +1,6 @@
 'use client';
 
 import imageCompression from 'browser-image-compression';
-import Link from 'next/link';
 import {
   useActionState,
   useEffect,
@@ -25,7 +24,6 @@ import {
 const initialState: ReportFormState = {
   error: null,
   fieldErrors: {},
-  submittedCode: null,
 };
 
 function formatFileSize(bytes: number): string {
@@ -38,106 +36,7 @@ function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function ReportConfirmationCard({
-  code,
-  onCreateAnother,
-}: {
-  code: string;
-  onCreateAnother: () => void;
-}) {
-  const [copied, setCopied] = useState(false);
-  const [copyFailed, setCopyFailed] = useState(false);
-
-  const shareText = `Kode laporan LingkunganLog saya: ${code}. Simpan kode ini untuk cek status.`;
-  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-
-  async function handleCopy() {
-    setCopyFailed(false);
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
-    } catch {
-      setCopyFailed(true);
-    }
-  }
-
-  return (
-    <section
-      aria-live="polite"
-      className="space-y-5 rounded-xl border border-emerald-300 bg-white p-5 shadow-xs"
-    >
-      <div className="space-y-2">
-        <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-sm font-semibold text-emerald-900">
-          Laporan Diterima
-        </span>
-        <h2 className="text-xl font-bold text-slate-900">
-          Laporan berhasil dikirim
-        </h2>
-        <p className="text-base text-slate-700">
-          Simpan kode ini untuk cek status.
-        </p>
-      </div>
-
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-5 text-center">
-        <p className="text-sm font-medium text-emerald-900">Kode Tiket Anda</p>
-        <p className="mt-1 font-mono text-3xl font-bold tracking-widest text-emerald-950 select-all">
-          {code}
-        </p>
-      </div>
-
-      {copyFailed ? (
-        <p role="alert" className="text-sm text-red-800">
-          Tidak dapat menyalin otomatis. Silakan catat kode di atas secara
-          manual.
-        </p>
-      ) : null}
-
-      <div className="flex flex-col gap-3">
-        <button
-          type="button"
-          onClick={handleCopy}
-          className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-emerald-700 px-4 py-3 text-base font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
-        >
-          {copied ? 'Kode Disalin!' : 'Salin Kode'}
-        </button>
-
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex min-h-[48px] w-full items-center justify-center rounded-xl border border-emerald-700 bg-white px-4 py-3 text-base font-semibold text-emerald-900 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
-        >
-          Bagikan ke WhatsApp
-        </a>
-      </div>
-
-      <div className="flex flex-col gap-2 border-t border-slate-200 pt-4">
-        <button
-          type="button"
-          onClick={onCreateAnother}
-          className="flex min-h-[44px] w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base font-medium text-slate-900 hover:bg-slate-100"
-        >
-          Buat Laporan Lain
-        </button>
-        <Link
-          href="/"
-          className="flex min-h-[44px] w-full items-center justify-center text-base font-medium text-emerald-800 underline underline-offset-4 hover:text-emerald-950"
-        >
-          Kembali ke Beranda
-        </Link>
-      </div>
-    </section>
-  );
-}
-
-function ReportFormInner({
-  categories,
-  onReset,
-}: {
-  categories: TicketCategory[];
-  onReset: () => void;
-}) {
+export function ReportForm({ categories }: { categories: TicketCategory[] }) {
   const [serverState, formAction, isActionPending] = useActionState(
     submitReportAction,
     initialState,
@@ -168,15 +67,6 @@ function ReportFormInner({
       }
     };
   }, [photoPreviewUrl]);
-
-  if (serverState.submittedCode) {
-    return (
-      <ReportConfirmationCard
-        code={serverState.submittedCode}
-        onCreateAnother={onReset}
-      />
-    );
-  }
 
   const isBusy = isActionPending || isTransitionPending || isCompressing;
 
@@ -555,17 +445,5 @@ function ReportFormInner({
             : 'Kirim Laporan'}
       </button>
     </form>
-  );
-}
-
-export function ReportForm({ categories }: { categories: TicketCategory[] }) {
-  const [formInstanceKey, setFormInstanceKey] = useState(0);
-
-  return (
-    <ReportFormInner
-      key={formInstanceKey}
-      categories={categories}
-      onReset={() => setFormInstanceKey((value) => value + 1)}
-    />
   );
 }

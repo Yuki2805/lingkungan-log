@@ -1,6 +1,7 @@
 'use server';
 
 import { randomBytes, randomUUID } from 'node:crypto';
+import { redirect } from 'next/navigation';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
 import {
@@ -26,7 +27,6 @@ export type ReportFieldErrors = Partial<
 export type ReportFormState = {
   error: string | null;
   fieldErrors: ReportFieldErrors;
-  submittedCode: string | null;
 };
 
 function detectImageMime(bytes: Uint8Array): AllowedPhotoMimeType | null {
@@ -113,7 +113,6 @@ export async function submitReportAction(
         parsed.error.issues[0]?.message ??
         'Periksa kembali isian laporan Anda.',
       fieldErrors,
-      submittedCode: null,
     };
   }
 
@@ -131,7 +130,6 @@ export async function submitReportAction(
       return {
         error: metaError,
         fieldErrors: { photo: metaError },
-        submittedCode: null,
       };
     }
 
@@ -142,7 +140,6 @@ export async function submitReportAction(
       return {
         error: sizeMessage,
         fieldErrors: { photo: sizeMessage },
-        submittedCode: null,
       };
     }
 
@@ -154,7 +151,6 @@ export async function submitReportAction(
       return {
         error: mimeMessage,
         fieldErrors: { photo: mimeMessage },
-        submittedCode: null,
       };
     }
 
@@ -174,7 +170,6 @@ export async function submitReportAction(
       return {
         error: 'Gagal mengunggah foto. Silakan coba lagi atau kirim tanpa foto.',
         fieldErrors: {},
-        submittedCode: null,
       };
     }
 
@@ -210,13 +205,9 @@ export async function submitReportAction(
     return {
       error: friendlyError,
       fieldErrors: {},
-      submittedCode: null,
     };
   }
 
-  return {
-    error: null,
-    fieldErrors: {},
-    submittedCode: ticketCode,
-  };
+  // Keep redirect outside any try/catch so Next.js redirect control flow is never swallowed.
+  redirect('/status/' + encodeURIComponent(ticketCode) + '?baru=1');
 }
