@@ -66,6 +66,24 @@ export const reportTicketSchema = z.object({
 
 export type ReportTicketInput = z.infer<typeof reportTicketSchema>;
 
+export const ticketIdSchema = z
+  .string()
+  .trim()
+  .uuid('ID tiket tidak valid.');
+
+export const updateTicketStatusSchema = z.object({
+  ticketId: ticketIdSchema,
+  status: z.enum(['received', 'in_progress', 'done'], {
+    message: 'Status tiket tidak valid.',
+  }),
+  note: optionalTrimmedText(
+    500,
+    'Catatan internal maksimal 500 karakter.',
+  ),
+});
+
+export type UpdateTicketStatusInput = z.infer<typeof updateTicketStatusSchema>;
+
 export function isAllowedPhotoMime(
   mimeType: string,
 ): mimeType is AllowedPhotoMimeType {

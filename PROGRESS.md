@@ -1,5 +1,5 @@
 # Progress (update after every session; tick only what you verified)
-Last updated: 26 Nov 2026 by Antigravity
+Last updated: 27 Nov 2026 by Antigravity
 
 ## Unlocked phases: 1–7   |   Locked: 8–10
 
@@ -22,6 +22,7 @@ Last updated: 26 Nov 2026 by Antigravity
 
 ## Known issues / not done
 - Phase 5: Manual acceptance tests (`/status` lookup, `/status/[code]` with valid/invalid codes, `?baru=1` banner, source check for zero PII/description/note/photo exposure, and unauthenticated access) not yet run by human.
+- Phase 6: Implemented (`/admin` summary & navigation, `/admin/tiket` filters/search, `/admin/tiket/[id]` detail/status/internal note/signed photo URL, `/admin/tiket/baru` assisted entry); manual acceptance tests not yet run by human.
 
 ## Measured data (only real measurements)
 - <metric>: <value>, <how measured>, <date>
