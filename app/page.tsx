@@ -14,38 +14,61 @@ export default function HomePage() {
             {appName}
           </h1>
           <p className="text-base text-slate-700">
-            Layanan laporan warga dan catatan kegiatan Kepala Lingkungan tanpa
-            perlu membuat akun.
+            Pencatatan kegiatan dan layanan warga untuk Kepala Lingkungan.
           </p>
         </header>
 
+        {/* Kartu utama: Kepala Lingkungan */}
         <section
-          aria-label="Cara menggunakan layanan"
-          className="space-y-2 rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
+          aria-label="Menu Kepala Lingkungan"
+          className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
         >
-          <h2 className="text-lg font-semibold text-slate-900">
-            Layanan Warga
-          </h2>
-          <p className="text-base text-slate-700">
-            Kirim laporan atau permohonan surat dengan mudah, lalu simpan kode
-            tiket Anda untuk memantau perkembangannya.
-          </p>
-        </section>
-
-        <nav aria-label="Menu utama" className="flex flex-col gap-3">
+          <div className="space-y-1">
+            <h2 className="text-lg font-semibold text-slate-900">
+              Kepala Lingkungan
+            </h2>
+            <p className="text-base text-slate-700">
+              Kelola catatan kegiatan rutin, pantau laporan warga, dan susun
+              laporan bulanan.
+            </p>
+          </div>
           <Link
-            href="/lapor"
+            href="/admin"
             className="flex min-h-[48px] items-center justify-center rounded-xl bg-emerald-700 px-4 py-3 text-center text-base font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
           >
-            Buat Laporan
+            Masuk sebagai Kepling
           </Link>
-          <Link
-            href="/status"
-            className="flex min-h-[48px] items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-center text-base font-semibold text-slate-900 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800"
-          >
-            Cek Status
-          </Link>
-        </nav>
+        </section>
+
+        {/* Kartu pendukung: Layanan Warga */}
+        <section
+          aria-label="Layanan warga tanpa akun"
+          className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
+        >
+          <div className="space-y-1">
+            <h2 className="text-lg font-semibold text-slate-900">
+              Layanan Warga
+            </h2>
+            <p className="text-base text-slate-600">
+              Kirim laporan atau cek status permohonan Anda tanpa perlu membuat
+              akun.
+            </p>
+          </div>
+          <nav aria-label="Menu warga" className="flex flex-col gap-3">
+            <Link
+              href="/lapor"
+              className="flex min-h-[48px] items-center justify-center rounded-xl border border-emerald-600 bg-white px-4 py-3 text-center text-base font-semibold text-emerald-700 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+            >
+              Buat Laporan
+            </Link>
+            <Link
+              href="/status"
+              className="flex min-h-[48px] items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-center text-base font-semibold text-slate-900 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800"
+            >
+              Cek Status
+            </Link>
+          </nav>
+        </section>
       </div>
 
       <footer className="mt-10 border-t border-slate-200 pt-4 text-sm text-slate-600">
