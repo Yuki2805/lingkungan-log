@@ -101,3 +101,125 @@ export function formatDateTimeWIB(isoString: string): string {
 
   return `${jakartaDateTimeFormatter.format(date)} WIB`;
 }
+
+const jakartaIsoDateFormatter = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Jakarta',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+const jakartaActivityDateFormatter = new Intl.DateTimeFormat('id-ID', {
+  timeZone: 'Asia/Jakarta',
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+const jakartaMonthYearFormatter = new Intl.DateTimeFormat('id-ID', {
+  timeZone: 'Asia/Jakarta',
+  month: 'long',
+  year: 'numeric',
+});
+
+/**
+ * Returns today's calendar date (YYYY-MM-DD) in Asia/Jakarta (I17).
+ */
+export function getCurrentDateJakarta(): string {
+  return jakartaIsoDateFormatter.format(new Date());
+}
+
+/**
+ * Returns the current month (YYYY-MM) in Asia/Jakarta (I17).
+ */
+export function getCurrentMonthJakarta(): string {
+  return getCurrentDateJakarta().slice(0, 7);
+}
+
+/**
+ * Computes pure YYYY-MM-DD date bounds (`startDate` inclusive, `nextMonthStartDate` exclusive)
+ * for a `YYYY-MM` string without UTC Date shifting.
+ */
+export function getMonthDateBounds(
+  month: string,
+): { startDate: string; nextMonthStartDate: string } | null {
+  const match = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(month.trim());
+  if (!match) {
+    return null;
+  }
+
+  const year = Number.parseInt(match[1], 10);
+  const monthNum = Number.parseInt(match[2], 10);
+  const nextYear = monthNum === 12 ? year + 1 : year;
+  const nextMonth = monthNum === 12 ? 1 : monthNum + 1;
+
+  return {
+    startDate: `${year}-${String(monthNum).padStart(2, '0')}-01`,
+    nextMonthStartDate: `${nextYear}-${String(nextMonth).padStart(2, '0')}-01`,
+  };
+}
+
+/**
+ * Formats a `YYYY-MM-DD` date column in Indonesian (`Senin, 2 November 2026`).
+ */
+export function formatActivityDateID(dateStr: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+  if (!match) {
+    return dateStr || '-';
+  }
+
+  const year = Number.parseInt(match[1], 10);
+  const month = Number.parseInt(match[2], 10);
+  const day = Number.parseInt(match[3], 10);
+  // Noon UTC stays on the same calendar day in Asia/Jakarta (+07:00).
+  const utcMidday = new Date(Date.UTC(year, month - 1, day, 12, 0, 0));
+
+  return jakartaActivityDateFormatter.format(utcMidday);
+}
+
+/**
+ * Formats a `YYYY-MM` month string in Indonesian (`November 2026`).
+ */
+export function formatMonthYearID(monthStr: string): string {
+  const match = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(monthStr.trim());
+  if (!match) {
+    return monthStr || '-';
+  }
+
+  const year = Number.parseInt(match[1], 10);
+  const month = Number.parseInt(match[2], 10);
+  const utcMidMonth = new Date(Date.UTC(year, month - 1, 15, 12, 0, 0));
+
+  return jakartaMonthYearFormatter.format(utcMidMonth);
+}
+
+function trimPostgresTime(value: string | null | undefined): string | null {
+  if (!value) {
+    return null;
+  }
+  const match = /^(\d{2}:\d{2})/.exec(value.trim());
+  return match ? match[1] : null;
+}
+
+/**
+ * Formats optional Postgres `time` values (`HH:MM:SS`) into `HH:MM–HH:MM WIB`.
+ */
+export function formatActivityTimeRange(
+  startTime: string | null | undefined,
+  endTime: string | null | undefined,
+): string | null {
+  const start = trimPostgresTime(startTime);
+  const end = trimPostgresTime(endTime);
+
+  if (start && end) {
+    return `${start}–${end} WIB`;
+  }
+  if (start) {
+    return `Mulai ${start} WIB`;
+  }
+  if (end) {
+    return `Selesai ${end} WIB`;
+  }
+  return null;
+}

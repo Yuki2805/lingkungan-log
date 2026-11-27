@@ -50,6 +50,12 @@ async function AdminProtectedShell({
             Daftar Tiket
           </Link>
           <Link
+            href="/admin/kegiatan"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-base font-medium text-slate-900 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800"
+          >
+            Catatan Kegiatan
+          </Link>
+          <Link
             href="/admin/tiket/baru"
             className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-emerald-700 px-4 py-2 text-base font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
           >

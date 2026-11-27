@@ -8,8 +8,8 @@ Last updated: 27 Nov 2026 by Antigravity
 - [x] 3 Admin auth (`/admin/login`, `@supabase/ssr` session proxy, server-side `/admin/**` guard, logout, and README setup manually verified)
 - [x] 4 Resident form (`/lapor`, photo compression, server-side Zod + magic-byte validation, `ticket-photos` upload, and `create_ticket` RPC manually verified)
 - [x] 5 Public status page (implemented `/status`, `/status/[code]`, `lib/format.ts`, and `/lapor` redirect to `/status/[code]?baru=1`)
-- [ ] 6 Admin ticket dashboard
-- [ ] 7 Activity log + semifinal readiness
+- [x] 6 Admin ticket dashboard
+- [x] 7 Activity log + semifinal readiness
 - [ ] 8 Monthly PDF report (Final Day)
 - [ ] 9 Polish + anti-spam (Final Day)
 - [ ] 10 Validation + docs (Final Day)
